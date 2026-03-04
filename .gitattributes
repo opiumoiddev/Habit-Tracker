@@ -1,0 +1,8 @@
+# Tell GitHub Linguist to count these as code (not vendored/generated)
+*.css linguist-detectable=true
+*.jsx linguist-detectable=true
+*.js linguist-detectable=true
+*.html linguist-detectable=true
+
+# Ignore these from language stats
+package-lock.json linguist-generated=true

@@ -104,8 +104,8 @@ habit-tracker/
 
 ```bash
 # Clone the repository
-git clone https://github.com/tomaspike/habit-tracker.git
-cd habit-tracker
+git clone https://github.com/opiumoiddev/Habit-Tracker.git
+cd Habit-Tracker
 
 # Install dependencies
 npm install
@@ -146,5 +146,5 @@ This project is open source and available under the [MIT License](LICENSE).
 ---
 
 <p align="center">
-  Built with ❤️ by <a href="https://github.com/tomaspike">Tomas Pike</a>
+  Built with ❤️ by <a href="https://github.com/opiumoiddev">opiumoiddev</a>
 </p>
