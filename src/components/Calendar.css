@@ -1,0 +1,116 @@
+/* ───── Monthly Calendar ───── */
+.calendar-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  animation: fadeIn 0.5s ease 0.25s both;
+  transition: all var(--transition);
+}
+
+.calendar-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.calendar-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-header {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.cal-day {
+  transition: all var(--transition);
+}
+
+.cal-empty {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+}
+
+.cal-low {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning);
+}
+
+.cal-half {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.cal-full {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.cal-future {
+  color: var(--text-muted);
+  opacity: 0.35;
+}
+
+.cal-today {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  font-weight: 700;
+}
+
+.cal-day:hover:not(.cal-future) {
+  transform: scale(1.15);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Legend */
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.cal-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.cal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.cal-dot--full  { background: rgba(34, 197, 94, 0.5); }
+.cal-dot--half  { background: var(--accent); opacity: 0.5; }
+.cal-dot--low   { background: rgba(245, 158, 11, 0.5); }
+.cal-dot--empty { background: var(--bg-tertiary); border: 1px solid var(--border); }

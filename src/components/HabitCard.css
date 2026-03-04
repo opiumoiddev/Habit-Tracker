@@ -1,0 +1,246 @@
+/* ───── Habit Card ───── */
+.habit-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition);
+  animation: slideUp 0.4s ease both;
+  position: relative;
+}
+
+.habit-card:hover {
+  border-color: color-mix(in srgb, var(--habit-color) 40%, transparent);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--habit-color) 10%, transparent);
+  transform: translateX(4px);
+}
+
+.habit-card--done {
+  background: color-mix(in srgb, var(--habit-color) 5%, var(--bg-secondary));
+}
+
+.habit-card--done .habit-name {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ─── Checkbox ─── */
+.habit-check {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+}
+
+.habit-check:hover {
+  border-color: var(--habit-color);
+  background: color-mix(in srgb, var(--habit-color) 10%, transparent);
+}
+
+.habit-check--active {
+  background: var(--habit-color);
+  border-color: var(--habit-color);
+  animation: popIn 0.35s ease;
+}
+
+.check-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.check-svg path {
+  stroke-dasharray: 20;
+  animation: checkmark 0.3s ease forwards;
+}
+
+/* ─── Emoji ─── */
+.habit-emoji {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+/* ─── Info ─── */
+.habit-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.habit-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all var(--transition);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-category {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ─── Streak ─── */
+.habit-streak {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--bg-tertiary);
+  flex-shrink: 0;
+}
+
+.streak-fire {
+  font-size: 0.85rem;
+}
+
+.streak-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--warning);
+}
+
+/* ─── Actions trigger ─── */
+.actions-trigger {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  transition: all var(--transition);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.actions-trigger:hover,
+.actions-trigger--active {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* ─── Backdrop (portal) ─── */
+.actions-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+}
+
+/* ─── Dropdown (portal, fixed position) ─── */
+.actions-dropdown {
+  z-index: 9999;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0,0,0,0.04);
+  min-width: 140px;
+  padding: 4px;
+  animation: fadeInScale 0.15s ease;
+  transform-origin: top right;
+}
+
+.actions-dropdown--up {
+  transform-origin: bottom right;
+}
+
+.action-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 6px;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition);
+  text-align: left;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.action-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.action-item:hover {
+  background: var(--accent-bg);
+}
+
+.action-item--danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ─── Drag Handle ─── */
+.drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  cursor: grab;
+  opacity: 0.35;
+  transition: opacity var(--transition), color var(--transition);
+  padding: 4px 0;
+  margin-left: -4px;
+  margin-right: -4px;
+}
+
+.drag-handle:hover {
+  opacity: 0.8;
+  color: var(--accent);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* ─── Dragging state ─── */
+.habit-card--dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+}
+
+.habit-card[draggable] {
+  touch-action: none;
+}
+
+@media (max-width: 480px) {
+  .habit-card {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .habit-streak {
+    padding: 3px 8px;
+  }
+
+  .drag-handle {
+    width: 12px;
+    margin-left: -2px;
+    margin-right: -2px;
+  }
+}

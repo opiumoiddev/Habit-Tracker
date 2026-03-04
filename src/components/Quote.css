@@ -1,0 +1,64 @@
+/* ───── Motivational Quote ───── */
+.quote-card {
+  text-align: center;
+  padding: 28px 32px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.4s ease, transform 0.4s ease, box-shadow var(--transition);
+  animation: fadeIn 0.5s ease 0.3s both;
+}
+
+.quote-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.quote-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6, #ec4899);
+  opacity: 0.6;
+}
+
+.quote-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.quote-mark {
+  position: absolute;
+  top: 8px;
+  left: 18px;
+  font-size: 3.5rem;
+  color: var(--accent);
+  opacity: 0.1;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.quote-text {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-style: italic;
+  max-width: 600px;
+  margin: 0 auto 10px;
+}
+
+.quote-author {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
